@@ -45,6 +45,7 @@ Makefile
 
 /pthreads-w32*
 
+/configure~
 /libtool
 /ltmain.sh
 /m4/*.m4
