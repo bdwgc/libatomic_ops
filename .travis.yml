@@ -14,7 +14,6 @@ jobs:
     - compiler: gcc
       env:
         - WORKAROUND_ACLOCAL_MISSING=true
-    - os: osx
     - env:
         - MAKEFILE_TARGET=dist
         - WORKAROUND_ACLOCAL_MISSING=true
