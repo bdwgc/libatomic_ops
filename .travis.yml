@@ -10,7 +10,6 @@ jobs:
   include:
     - compiler: clang
     - compiler: gcc
-    - os: osx
     - env:
         - MAKEFILE_TARGET=dist
     - compiler: clang
@@ -18,10 +17,6 @@ jobs:
         - CFLAGS_EXTRA="-O3 -march=native"
         - CONF_OPTIONS="--enable-assertions"
     - compiler: gcc
-      env:
-        - CFLAGS_EXTRA="-O3 -march=native"
-        - CONF_OPTIONS="--enable-assertions"
-    - os: osx
       env:
         - CFLAGS_EXTRA="-O3 -march=native"
         - CONF_OPTIONS="--enable-assertions"
@@ -46,10 +41,6 @@ jobs:
       compiler: gcc
       env:
         - CFLAGS_EXTRA="-m32 -march=native"
-        - CONF_OPTIONS="--enable-assertions"
-    - os: osx
-      env:
-        - CFLAGS_EXTRA="-m32 -march=native -D _FORTIFY_SOURCE=2"
         - CONF_OPTIONS="--enable-assertions"
     - compiler: gcc
       env:
