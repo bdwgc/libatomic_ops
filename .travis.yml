@@ -2,6 +2,9 @@ dist: xenial
 language: c
 os: linux
 
+git:
+  depth: 1
+
 jobs:
   include:
   - compiler: clang
