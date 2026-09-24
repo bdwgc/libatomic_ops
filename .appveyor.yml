@@ -15,7 +15,7 @@ environment:
   - ARCH: x64
     BLD: release
 
-clone_depth: 50
+clone_depth: 1
 
 install:
 - cmd: '"C:\Program Files\Microsoft SDKs\Windows\v7.1\Bin\SetEnv.cmd" /%ARCH% /%BLD%'
