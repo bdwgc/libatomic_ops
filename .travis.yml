@@ -96,6 +96,7 @@ jobs:
     dist: focal
     env:
     - CFLAGS_EXTRA="-fsanitize=address -fno-omit-frame-pointer"
+    - CONF_OPTIONS="--disable-atomic-intrinsics"
     - TESTS_CUSTOM_RUN=true
   - addons:
       apt:
@@ -110,52 +111,7 @@ jobs:
     compiler: gcc
     dist: jammy
     env:
-    - CMAKE_OPTIONS="-DCMAKE_BUILD_TYPE=Release"
-  - arch: ppc64le
-    compiler: clang
-  - arch: ppc64le
-    compiler: gcc
-  - arch: ppc64le
-    compiler: clang
-    env:
-    - CFLAGS_EXTRA="-O3"
-    - CONF_OPTIONS="--enable-assertions --disable-atomic-intrinsics"
-    - TESTS_CUSTOM_RUN=true
-  - arch: ppc64le
-    compiler: gcc
-    env:
-    - CFLAGS_EXTRA="-O3"
-    - CONF_OPTIONS="--disable-atomic-intrinsics"
-    - TESTS_CUSTOM_RUN=true
-  - addons:
-      apt:
-        packages:
-        - clang-12
-        sources:
-        - ubuntu-toolchain-r-test
-    arch: ppc64le
-    compiler: clang-12
-    dist: focal
-    env:
-    - CFLAGS_EXTRA="-O3"
-    - CONF_OPTIONS="--enable-assertions --enable-shared"
-    - TESTS_CUSTOM_RUN=true
-  - arch: ppc64le
-    compiler: gcc
-    dist: jammy
-    env:
-    - CFLAGS_EXTRA="-O3 -D NO_TIMES"
-    - TESTS_CUSTOM_RUN=true
-  - arch: ppc64le
-    compiler: clang
-    dist: jammy
-    env:
-    - CMAKE_OPTIONS="-DCMAKE_BUILD_TYPE=Debug -DBUILD_SHARED_LIBS=ON -Denable_assertions=ON -Denable_docs=OFF"
-  - arch: ppc64le
-    compiler: gcc
-    dist: jammy
-    env:
-    - CMAKE_OPTIONS="-DCMAKE_BUILD_TYPE=MinSizeRel -Denable_assertions=ON -Denable_atomic_intrinsics=OFF"
+    - CMAKE_OPTIONS="-DCMAKE_BUILD_TYPE=Release -Denable_docs=OFF"
   - arch: s390x
     compiler: clang
     dist: noble
@@ -192,10 +148,10 @@ jobs:
   - compiler: gcc
     dist: jammy
     env:
-    - CMAKE_OPTIONS="-DBUILD_SHARED_LIBS=ON -Dinstall_headers=OFF"
+    - CMAKE_OPTIONS="-DBUILD_SHARED_LIBS=ON -DCMAKE_BUILD_TYPE=MinSizeRel -Dinstall_headers=OFF"
   - compiler: clang
     env:
-    - CFLAGS_EXTRA="-O3 -march=native -funsigned-char"
+    - CFLAGS_EXTRA="-O3 -march=native -funsigned-char -D NO_TIMES"
     - CONF_OPTIONS="--enable-assertions"
   - compiler: gcc
     env:
