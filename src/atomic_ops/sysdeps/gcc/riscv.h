@@ -64,7 +64,8 @@
 
     __asm__ __volatile__("amocas.q.aq %0, %z2, %1"
                          : "+rJ" (expected.AO_whole), "+A" (*addr)
-                         : "rJ" (new_val.AO_whole));
+                         : "rJ" (new_val.AO_whole)
+                         : "memory");
     return expected.AO_whole == old_val.AO_whole;
   }
 # define AO_HAVE_double_compare_and_swap_acquire
@@ -77,7 +78,8 @@
 
     __asm__ __volatile__("amocas.q.rl %0, %z2, %1"
                          : "+rJ" (expected.AO_whole), "+A" (*addr)
-                         : "rJ" (new_val.AO_whole));
+                         : "rJ" (new_val.AO_whole)
+                         : "memory");
     return expected.AO_whole == old_val.AO_whole;
   }
 # define AO_HAVE_double_compare_and_swap_release
@@ -90,7 +92,8 @@
 
     __asm__ __volatile__("amocas.q.aqrl %0, %z2, %1"
                          : "+rJ" (expected.AO_whole), "+A" (*addr)
-                         : "rJ" (new_val.AO_whole));
+                         : "rJ" (new_val.AO_whole)
+                         : "memory");
     return expected.AO_whole == old_val.AO_whole;
   }
 # define AO_HAVE_double_compare_and_swap_full
