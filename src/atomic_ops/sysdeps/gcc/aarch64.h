@@ -71,7 +71,8 @@
           "       stxp %w2, %0, %1, %3"
 #       endif
       : "=&r" (result.AO_val1), "=&r" (result.AO_val2), "=&r" (status)
-      : "Q" (*addr));
+      : "Q" (*addr)
+      : "memory");
     } while (AO_EXPECT_FALSE(status));
     return result;
   }
@@ -118,7 +119,8 @@
 #       endif
       : "=&r" (old_val.AO_val1), "=&r" (old_val.AO_val2), "=&r" (status),
         "=Q" (*addr)
-      : "r" (value.AO_val1), "r" (value.AO_val2));
+      : "r" (value.AO_val1), "r" (value.AO_val2)
+      : "memory");
     } while (AO_EXPECT_FALSE(status));
   }
 # define AO_HAVE_double_store_release
@@ -169,7 +171,8 @@
           "       ldaxp  %0, %1, %2\n"
 #       endif
         : "=&r" (tmp.AO_val1), "=&r" (tmp.AO_val2)
-        : "Q" (*addr));
+        : "Q" (*addr)
+        : "memory");
       if (tmp.AO_val1 != old_val.AO_val1 || tmp.AO_val2 != old_val.AO_val2)
         break;
       __asm__ __volatile__(
@@ -179,7 +182,8 @@
           "       stxp %w0, %2, %3, %1\n"
 #       endif
         : "=&r" (result), "=Q" (*addr)
-        : "r" (new_val.AO_val1), "r" (new_val.AO_val2));
+        : "r" (new_val.AO_val1), "r" (new_val.AO_val2)
+        : "memory");
     } while (AO_EXPECT_FALSE(result));
     return !result;
   }
@@ -200,7 +204,8 @@
           "       ldxp  %0, %1, %2\n"
 #       endif
         : "=&r" (tmp.AO_val1), "=&r" (tmp.AO_val2)
-        : "Q" (*addr));
+        : "Q" (*addr)
+        : "memory");
       if (tmp.AO_val1 != old_val.AO_val1 || tmp.AO_val2 != old_val.AO_val2)
         break;
       __asm__ __volatile__(
@@ -210,7 +215,8 @@
           "       stlxp %w0, %2, %3, %1\n"
 #       endif
         : "=&r" (result), "=Q" (*addr)
-        : "r" (new_val.AO_val1), "r" (new_val.AO_val2));
+        : "r" (new_val.AO_val1), "r" (new_val.AO_val2)
+        : "memory");
     } while (AO_EXPECT_FALSE(result));
     return !result;
   }
@@ -231,7 +237,8 @@
           "       ldaxp  %0, %1, %2\n"
 #       endif
         : "=&r" (tmp.AO_val1), "=&r" (tmp.AO_val2)
-        : "Q" (*addr));
+        : "Q" (*addr)
+        : "memory");
       if (tmp.AO_val1 != old_val.AO_val1 || tmp.AO_val2 != old_val.AO_val2)
         break;
       __asm__ __volatile__(
@@ -241,7 +248,8 @@
           "       stlxp %w0, %2, %3, %1\n"
 #       endif
         : "=&r" (result), "=Q" (*addr)
-        : "r" (new_val.AO_val1), "r" (new_val.AO_val2));
+        : "r" (new_val.AO_val1), "r" (new_val.AO_val2)
+        : "memory");
     } while (AO_EXPECT_FALSE(result));
     return !result;
   }
