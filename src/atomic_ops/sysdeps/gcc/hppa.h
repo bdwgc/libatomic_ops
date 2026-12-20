@@ -55,10 +55,10 @@ typedef enum {AO_PA_TS_set = 0, AO_PA_TS_clear = 1} AO_PA_TS_val;
 /* semaphore must be 16-byte aligned.                                   */
 
 #define __ldcw(a) ({ \
-  volatile unsigned int __ret;                                  \
-  __asm__ __volatile__("ldcw 0(%2),%0"                          \
-                      : "=r" (__ret), "=m" (*(a)) : "r" (a));   \
-  __ret;                                                        \
+  volatile unsigned int __ret;                                           \
+  __asm__ __volatile__("ldcw 0(%2),%0"                                   \
+                      : "=r" (__ret), "=m" (*(a)) : "r" (a) : "memory"); \
+  __ret;                                                                 \
 })
 
 /* Because malloc only guarantees 8-byte alignment for malloc'd data,   */
