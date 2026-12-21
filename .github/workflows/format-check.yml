@@ -29,13 +29,12 @@ jobs:
 
       - name: Dry-run gersemi (CMake files check)
         if: ${{ matrix.type == 'cmake' }}
-        run: >-
-          python3 -m gersemi --check --diff CMakeLists.txt
-          Config.cmake.in
+        run: >
+          python3 -m gersemi --check --diff CMakeLists.txt Config.cmake.in
 
       - name: Dry-run markdownlint
         if: ${{ matrix.type == 'md' }}
-        uses: DavidAnson/markdownlint-cli2-action@v17
+        uses: DavidAnson/markdownlint-cli2-action@v24
         with:
           globs: |
             **/*.md
