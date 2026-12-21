@@ -77,7 +77,7 @@ jobs:
             disable_gpl_opt: '-Denable_gpl=OFF'
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set reusable strings
         # Turn repeated input strings into step outputs.
