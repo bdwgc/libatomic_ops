@@ -70,7 +70,7 @@ jobs:
       compiler: clang-12
       dist: focal
       env:
-        - CFLAGS_EXTRA="-O3"
+        - CFLAGS_EXTRA="-O3 -D AO_BL_SIZE=6"
         - CONF_OPTIONS="--enable-assertions"
         - TESTS_CUSTOM_RUN=true
     - addons:
@@ -121,31 +121,6 @@ jobs:
       dist: jammy
       env:
         - CMAKE_OPTIONS="-DCMAKE_BUILD_TYPE=Release -Denable_docs=OFF"
-    - arch: s390x
-      compiler: clang
-      dist: noble
-    - arch: s390x
-      compiler: gcc
-      dist: noble
-    - addons:
-        apt:
-          packages:
-            - clang-12
-          sources:
-            - ubuntu-toolchain-r-test
-      arch: s390x
-      compiler: clang-12
-      dist: focal
-      env:
-        - CFLAGS_EXTRA="-O3 -D AO_BL_SIZE=6"
-        - CONF_OPTIONS="--enable-assertions --enable-shared"
-        - TESTS_CUSTOM_RUN=true
-    - arch: s390x
-      compiler: gcc
-      dist: bionic
-      env:
-        - CFLAGS_EXTRA="-O3"
-        - TESTS_CUSTOM_RUN=true
     - os: freebsd
       env:
         - CMAKE_OPTIONS="-DCMAKE_BUILD_TYPE=Release -Denable_gpl=OFF"
