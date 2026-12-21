@@ -106,58 +106,59 @@ if(AO_BUILD_SHARED_LIBS)
     message(STATUS "AO_GPL_VERSION_PROP = ${AO_GPL_VERSION_PROP}")
 endif(AO_BUILD_SHARED_LIBS)
 
+set(AO_COMPILE_OPTIONS)
+
 # Output all warnings.
 if(MSVC)
     # All warnings but ignoring "conditional expression is constant" ones.
-    add_compile_options(/W4 /wd4127)
+    list(APPEND AO_COMPILE_OPTIONS /W4 /wd4127)
 else()
     # TODO: add -[W]pedantic -Wno-long-long
-    add_compile_options(-Wall -Wextra)
+    list(APPEND AO_COMPILE_OPTIONS -Wall -Wextra)
 endif()
 
 find_package(Threads REQUIRED)
 message(STATUS "Thread library: ${CMAKE_THREAD_LIBS_INIT}")
-include_directories(${Threads_INCLUDE_DIR})
 set(THREADDLLIBS_LIST ${CMAKE_THREAD_LIBS_INIT})
 
 if(CMAKE_USE_PTHREADS_INIT)
     # Required define if using POSIX threads.
-    add_compile_options(-D_REENTRANT)
+    list(APPEND AO_COMPILE_OPTIONS -D_REENTRANT)
 else()
     # No pthreads library available.
-    add_compile_options(-DAO_NO_PTHREADS)
+    list(APPEND AO_COMPILE_OPTIONS -DAO_NO_PTHREADS)
 endif()
 
 if(enable_assertions)
     # In case NDEBUG macro is defined e.g. by cmake -DCMAKE_BUILD_TYPE=Release.
-    add_compile_options(-UNDEBUG)
+    list(APPEND AO_COMPILE_OPTIONS -UNDEBUG)
 else()
     # Define to disable assertion checking.
-    add_compile_options(-DNDEBUG)
+    list(APPEND AO_COMPILE_OPTIONS -DNDEBUG)
 endif()
 
 if(NOT enable_atomic_intrinsics)
     # Define to avoid GCC atomic intrinsics even if available.
-    add_compile_options(-DAO_DISABLE_GCC_ATOMICS)
+    list(APPEND AO_COMPILE_OPTIONS -DAO_DISABLE_GCC_ATOMICS)
 endif()
 
 # AO API symbols export control.
 if(AO_BUILD_SHARED_LIBS)
-    add_compile_options(-DAO_DLL)
+    list(APPEND AO_COMPILE_OPTIONS -DAO_DLL)
 endif()
 
 if(enable_werror)
     if(MSVC)
-        add_compile_options(/WX)
+        list(APPEND AO_COMPILE_OPTIONS /WX)
     else()
-        add_compile_options(-Werror)
+        list(APPEND AO_COMPILE_OPTIONS -Werror)
     endif()
 endif(enable_werror)
 
 # Extra user-defined flags to pass to the C compiler.
 if(DEFINED CFLAGS_EXTRA)
     separate_arguments(CFLAGS_EXTRA_LIST UNIX_COMMAND "${CFLAGS_EXTRA}")
-    add_compile_options(${CFLAGS_EXTRA_LIST})
+    list(APPEND AO_COMPILE_OPTIONS ${CFLAGS_EXTRA_LIST})
 endif()
 
 set(SRC src/atomic_ops.c)
@@ -444,6 +445,16 @@ if(BUILD_TESTING)
         add_test(NAME test_malloc COMMAND test_malloc)
     endif(enable_gpl)
 endif()
+
+# Apply build flags only to this directory's library and test targets.
+get_property(ao_targets DIRECTORY PROPERTY BUILDSYSTEM_TARGETS)
+foreach(ao_target IN LISTS ao_targets)
+    get_target_property(ao_type ${ao_target} TYPE)
+    if(ao_type MATCHES "^(STATIC_LIBRARY|SHARED_LIBRARY|EXECUTABLE)$")
+        target_compile_options(${ao_target} PRIVATE ${AO_COMPILE_OPTIONS})
+        target_include_directories(${ao_target} PRIVATE ${Threads_INCLUDE_DIR})
+    endif()
+endforeach()
 
 if(enable_docs)
     install(
