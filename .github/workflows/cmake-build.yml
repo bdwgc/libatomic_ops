@@ -57,10 +57,10 @@ jobs:
             cmake_generator_opt: '-G "Unix Makefiles"'
           - os: windows-latest
             c_compiler: clang
-            cmake_generator_opt: '-G "Unix Makefiles"'
+            cmake_generator_opt: '-G Ninja'
           - os: windows-latest
             c_compiler: gcc
-            cmake_generator_opt: '-G "Unix Makefiles"'
+            cmake_generator_opt: '-G Ninja'
           # The following one are just to test some rare options.
           - os: macos-latest
             shared_libs: "off"
