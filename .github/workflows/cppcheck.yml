@@ -23,7 +23,7 @@ jobs:
               --suppress=missingIncludeSystem --suppress=unmatchedSuppression
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Install cppcheck (Ubuntu)
         uses: awalsh128/cache-apt-pkgs-action@v1
