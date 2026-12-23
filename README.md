@@ -6,6 +6,7 @@ LIBRARY IN THIS PACKAGE.
 [![Travis-CI build status](https://app.travis-ci.com/bdwgc/libatomic_ops.svg?branch=master)](https://app.travis-ci.com/github/bdwgc/libatomic_ops)
 [![AppVeyor CI build status](https://img.shields.io/appveyor/build/bdwgc/libatomic-ops.svg?branch=master)](https://ci.appveyor.com/project/bdwgc/libatomic-ops)
 [![GitHub Actions build status](https://github.com/bdwgc/libatomic_ops/actions/workflows/cmake-build.yml/badge.svg?event=push)](https://github.com/bdwgc/libatomic_ops/actions?query=branch%3Amaster)
+[![GitHub Actions build status (qemu)](https://github.com/bdwgc/libatomic_ops/actions/workflows/cmake-qemu.yml/badge.svg?event=push)](https://github.com/bdwgc/libatomic_ops/actions/workflows/cmake-qemu.yml?query=branch%3Amaster)
 [![GitHub Actions status (cppcheck)](https://github.com/bdwgc/libatomic_ops/actions/workflows/cppcheck.yml/badge.svg?event=push)](https://github.com/bdwgc/libatomic_ops/actions/workflows/cppcheck.yml?query=branch%3Amaster)
 [![GitHub Actions status (format check)](https://github.com/bdwgc/libatomic_ops/actions/workflows/format-check.yml/badge.svg?event=push)](https://github.com/bdwgc/libatomic_ops/actions/workflows/format-check.yml?query=branch%3Amaster)
 [![GitHub Actions status (CSA check)](https://github.com/bdwgc/libatomic_ops/actions/workflows/csa-check.yml/badge.svg?event=push)](https://github.com/bdwgc/libatomic_ops/actions/workflows/csa-check.yml?query=branch%3Amaster)
