@@ -29,16 +29,15 @@
 #include "../loadstore/atomic_load.h"
 #include "../loadstore/atomic_store.h"
 
-/* Some architecture set descriptions include special "ordered" memory  */
-/* operations.  As far as we can tell, no existing processors actually  */
-/* require those.  Nor does it appear likely that future processors     */
-/* will.                                                                */
-/* FIXME: The PA emulator on Itanium may obey weaker restrictions.      */
-/* There should be a mode in which we don't assume sequential           */
-/* consistency here.                                                    */
-#include "../ordered.h"
-
 #include <machine/inline.h>
+
+/* See the comment in gcc/hppa.h file. */
+AO_INLINE void
+AO_nop_full(void)
+{
+  _SYNC();
+}
+#define AO_HAVE_nop_full
 
 /* GCC will not guarantee the alignment we need, use four lock words    */
 /* and select the correctly aligned datum. See the glibc 2.3.2          */
@@ -97,7 +96,8 @@ AO_pa_clear(volatile AO_TS_t * addr)
 {
   volatile unsigned *a = AO_ldcw_align(addr);
 
-  AO_compiler_barrier();
+  /* See the comment in gcc/hppa.h file. */
+  AO_nop_full();
   *a = 1;
 }
 #define AO_CLEAR(addr) AO_pa_clear(addr)
