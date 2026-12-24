@@ -109,7 +109,6 @@ AO_compare_double_and_swap_double_emulation(volatile AO_double_t *addr,
 
 AO_API void AO_store_full_emulation(volatile AO_t *addr, AO_t val);
 
-/* Lock for pthreads-based implementation.      */
 #ifndef AO_NO_PTHREADS
   AO_API pthread_mutex_t AO_pt_lock;
 #endif
