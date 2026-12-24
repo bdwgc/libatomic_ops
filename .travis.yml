@@ -12,19 +12,6 @@ jobs:
     - compiler: gcc
     - env:
         - MAKEFILE_TARGET=dist
-    - addons:
-        apt:
-          packages:
-            - lcov
-      compiler: gcc
-      env:
-        - CONF_OPTIONS="--enable-shared"
-        - CC_FOR_CHECK=gcc
-        - MAKEFILE_TARGET=all
-        - REPORT_COVERAGE=true
-        - >-
-          CFLAGS_EXTRA="--coverage -O0 -fprofile-update=atomic -march=native
-          -D DEBUG_RUN_ONE_TEST -D VERBOSE_STACK"
     - compiler: clang
       env:
         - CONF_OPTIONS="--disable-gpl"
@@ -540,12 +527,6 @@ before_install:
       (cd ~/automake-$AUTOMAKE_VER && ./configure --prefix=$GNUTOOLS_ROOT
         && make -j && make install);
     fi
-  - if [[ "$REPORT_COVERAGE" == true ]]; then
-      mkdir -p ../coveralls;
-      wget -O - https://coveralls.io/coveralls-linux.tar.gz
-        | tar xf - --gz --directory ../coveralls;
-      export PATH=`pwd`/../coveralls:$PATH;
-    fi
   - if [[ "$MAKEFILE_TARGET" == "dist"* ]]; then
       autoconf --version;
       automake --version;
@@ -589,15 +570,6 @@ script:
   - if [[ "$TESTS_CUSTOM_RUN" == true ]]; then
       ASAN_OPTIONS="detect_leaks=1" UBSAN_OPTIONS="halt_on_error=1"
           make -C tests check-without-test-driver;
-    fi
-
-after_success:
-  - if [[ "$REPORT_COVERAGE" == true ]]; then
-      lcov --capture --directory src --directory tests
-           --output-file coverage.info &&
-      lcov --remove coverage.info 'tests/*' --output-file coverage.info &&
-      lcov --list coverage.info &&
-      coveralls report coverage.info -r ${COVERALLS_REPO_TOKEN};
     fi
 
 deploy:
