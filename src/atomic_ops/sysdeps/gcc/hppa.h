@@ -26,11 +26,16 @@
 
 #include "../all_atomic_load_store.h"
 
-/* Some architecture set descriptions include special "ordered" memory  */
-/* operations.  As far as we can tell, no existing processors actually  */
-/* require those.  Nor does it appear likely that future processors     */
-/* will.                                                                */
-#include "../ordered.h"
+/* PA-RISC multiprocessors (at least PA7xxx and later) may reorder      */
+/* memory references, so ordered operations require a real hardware     */
+/* barrier.  The sync (synchronize caches) instruction provides full    */
+/* (sequentially consistent) memory barrier semantics.                  */
+AO_INLINE void
+AO_nop_full(void)
+{
+  __asm__ __volatile__("sync" : : : "memory");
+}
+#define AO_HAVE_nop_full
 
 /* GCC will not guarantee the alignment we need, use four lock words    */
 /* and select the correctly aligned datum. See the glibc 2.3.2          */
@@ -87,7 +92,9 @@ AO_pa_clear(volatile AO_TS_t * addr)
 {
   volatile unsigned *a = AO_ldcw_align(addr);
 
-  AO_compiler_barrier();
+  /* All prior memory accesses should be complete before the lock is    */
+  /* released (observed by another processor).                          */
+  AO_nop_full();
   *a = 1;
 }
 #define AO_CLEAR(addr) AO_pa_clear(addr)
