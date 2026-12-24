@@ -1,0 +1,70 @@
+---
+# This workflow is for test coverage reporting.
+name: coverage
+
+"on": [push, pull_request]
+
+jobs:
+  coverage:
+    name: ubuntu
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install lcov
+        run: |
+          sudo apt update
+          sudo apt install -y --no-install-recommends lcov
+
+      - name: Configure CMake
+        env:
+          # Note: use "-Dname" (not "-D name") as CMake de-duplicates options.
+          CFLAGS_EXTRA: >-
+            --coverage -DDEBUG_RUN_ONE_TEST -DVERBOSE_STACK
+            -O0 -fprofile-update=atomic -march=native
+        run: >
+          cmake -B ${{ github.workspace }}/build
+          -S ${{ github.workspace }}
+          -DCMAKE_BUILD_TYPE=Debug
+          -DCMAKE_C_COMPILER=gcc
+          -DCMAKE_EXE_LINKER_FLAGS=--coverage
+          -DCMAKE_SHARED_LINKER_FLAGS=--coverage
+          -DAO_BUILD_SHARED_LIBS=on
+          -Denable_assertions=on
+          -Denable_atomic_intrinsics=on
+          -Denable_werror=on
+          -DCFLAGS_EXTRA="$CFLAGS_EXTRA"
+          -Werror=author
+
+      - name: Build
+        run: >
+          cmake --build ${{ github.workspace }}/build
+          --config Debug --verbose --parallel
+
+      - name: Test
+        # Run serially to avoid concurrent writes to shared gcov data files.
+        working-directory: ${{ github.workspace }}/build
+        run: |
+          lcov --zerocounters --directory .
+          ctest --build-config Debug --verbose
+          lcov --capture --base-directory .. --directory . \
+            --ignore-errors inconsistent \
+            --rc geninfo_unexecuted_blocks=1 \
+            --output-file ../coverage.info
+
+      - name: Generate test coverage report
+        run: |
+          lcov --remove coverage.info 'tests/*' --output-file coverage.info
+          lcov --list coverage.info
+
+      - name: Upload test coverage report to Coveralls
+        uses: coverallsapp/github-action@v2
+        with:
+          file: coverage.info
+
+      - name: Upload test coverage report to Codecov
+        uses: codecov/codecov-action@v7
+        with:
+          files: coverage.info
