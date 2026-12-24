@@ -43,6 +43,11 @@
 
 /* We define only the full barrier variants, and count on the           */
 /* generalization section below to fill in the rest.                    */
+
+/* Lock for the pthreads-based implementation.  Note: it is the         */
+/* client's responsibility to reinitialize the lock in the child        */
+/* process in case of a risk that another thread of the parent one is   */
+/* using AO primitives during the process fork.                         */
 AO_API pthread_mutex_t AO_pt_lock;
 
 #ifdef __cplusplus
