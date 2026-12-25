@@ -15,6 +15,11 @@
 # error This file should not be included directly.
 #endif
 
+#if AO_GNUC_PREREQ(4, 8) && !defined(AO_DISABLE_GCC_ATOMICS)
+# include "generic.h"
+
+#else /* AO_DISABLE_GCC_ATOMICS */
+
 #include "../all_atomic_load_store.h"
 #include "../ordered.h"
 
@@ -34,4 +39,4 @@ AO_test_and_set_full(volatile AO_TS_t *addr)
 }
 #define AO_HAVE_test_and_set_full
 
-/* TODO: Very incomplete.       */
+#endif /* AO_DISABLE_GCC_ATOMICS */
