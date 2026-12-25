@@ -87,6 +87,8 @@ AO_test_and_set_full(volatile AO_TS_t * addr)
     ret = 0; /* to void 'uninitialized variable' warning */
 # endif
   AO_ldcw(a, ret);
+  /* Ensure following accesses are not reordered before lock acquisition. */
+  AO_nop_full();
   return (AO_TS_VAL_t)ret;
 }
 #define AO_HAVE_test_and_set_full
