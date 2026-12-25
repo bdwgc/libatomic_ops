@@ -647,6 +647,8 @@ AO_fetch_compare_and_swap_full(volatile AO_t *addr, AO_t old_val,
                                 old_val1, old_val2, new_val1, new_val2);
   }
 # define AO_HAVE_compare_double_and_swap_double_full
+
+# define AO_DOUBLE_CAS_IS_EMULATED
 #endif /* x86_64 && !ILP32 && CAS_EMULATION && !AO_CMPXCHG16B_AVAILABLE */
 
 #ifdef AO_GCC_ATOMIC_TEST_AND_SET
