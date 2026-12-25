@@ -45,14 +45,13 @@
   /* Use the almost-non-blocking implementation regardless of the       */
   /* compare-and-swap availability.                                     */
 #elif defined(AO_HAVE_compare_double_and_swap_double) \
-      && !defined(AO_FAT_POINTER) && !defined(AO_STACK_USE_CPTR)
-# define AO_STACK_IS_LOCK_FREE
-#elif !defined(AO_HAVE_compare_and_swap)
-  /* If we have no compare-and-swap operation at all, we assume that we */
-  /* will actually be emulating it.                                     */
+      && !defined(AO_DOUBLE_CAS_IS_EMULATED) && !defined(AO_FAT_POINTER) \
+      && !defined(AO_STACK_USE_CPTR)
 # define AO_STACK_IS_LOCK_FREE
 #else
 # define AO_USE_ALMOST_LOCK_FREE
+  /* The stack implementation is not really lock-free if the            */
+  /* compare-and-swap operation it relies on is emulated with a lock.   */
   /* If we do have a real compare-and-swap operation, it is cheaper to  */
   /* use the version-based implementation.                              */
 #endif
