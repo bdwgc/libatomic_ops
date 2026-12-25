@@ -91,9 +91,6 @@ jobs:
               arch: e2k
           - atomic_intrinsics: "off"
             target:
-              arch: hp_pa
-          - atomic_intrinsics: "off"
-            target:
               arch: loongarch
           - atomic_intrinsics: "off"
             target:
@@ -110,9 +107,6 @@ jobs:
           - atomic_intrinsics: "off"
             target:
               arch: riscv64
-          - atomic_intrinsics: "off"
-            target:
-              arch: sh
 
     steps:
       - uses: actions/checkout@v7
