@@ -24,6 +24,11 @@
 # error This file should not be included directly.
 #endif
 
+#if AO_GNUC_PREREQ(4, 8) && !defined(AO_DISABLE_GCC_ATOMICS)
+# include "generic.h"
+
+#else /* AO_DISABLE_GCC_ATOMICS */
+
 #include "../all_atomic_load_store.h"
 
 /* PA-RISC multiprocessors (at least PA7xxx and later) may reorder      */
@@ -103,3 +108,5 @@ AO_pa_clear(volatile AO_TS_t * addr)
 #undef AO_PA_LDCW_ALIGNMENT
 #undef AO_ldcw
 #undef AO_ldcw_align
+
+#endif /* AO_DISABLE_GCC_ATOMICS */
