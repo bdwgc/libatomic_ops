@@ -44,15 +44,16 @@
 #ifdef AO_USE_ALMOST_LOCK_FREE
   /* Use the almost-non-blocking implementation regardless of the       */
   /* double-word CAS availability.                                      */
-#elif !defined(AO_HAVE_compare_double_and_swap_double) \
-      && !defined(AO_HAVE_compare_and_swap_double) \
-      && defined(AO_HAVE_compare_and_swap)
-# define AO_USE_ALMOST_LOCK_FREE
-#else
-  /* If we have no compare-and-swap operation defined, we assume        */
-  /* that we will actually be using CAS emulation.  If we do that,      */
+#elif (defined(AO_HAVE_compare_double_and_swap_double) \
+       || defined(AO_HAVE_compare_and_swap_double)) \
+      && !defined(AO_DOUBLE_CAS_IS_EMULATED)
+  /* Even if we have the real single-word compare-and-swap operation,   */
   /* it's cheaper to use the version-based implementation.              */
 # define AO_STACK_IS_LOCK_FREE
+#else
+# define AO_USE_ALMOST_LOCK_FREE
+  /* The stack implementation is not really lock-free if the            */
+  /* compare-and-swap operation it relies on is emulated with a lock.   */
 #endif
 
 /*
