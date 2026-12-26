@@ -430,6 +430,7 @@ jobs:
       env:
         - CROSS_GCC_VER=8.1.0
         - NOLIBC_ARCH_ABI=sh2-linux
+        - CONF_OPTIONS="--disable-atomic-intrinsics"
     - addons:
         apt:
           packages:
@@ -437,6 +438,7 @@ jobs:
       env:
         - CROSS_GCC_VER=8.1.0
         - NOLIBC_ARCH_ABI=sh4-linux
+        - CONF_OPTIONS="--disable-atomic-intrinsics"
     - addons:
         apt:
           packages:
