@@ -1,3 +1,9 @@
+[7.2m]
+
+2026-12-28  Ivan Maidanski <ivmai@mail.ru>
+
+	* README: Bump version to 7.2m (rev. M).
+
 2026-12-25  Ivan Maidanski <ivmai@mail.ru>
 
 	* src/atomic_ops.h [AO_USE_PTHREAD_DEFS || AO_REQUIRE_CAS
