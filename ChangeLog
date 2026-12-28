@@ -254,7 +254,7 @@ Also, includes 7.2e changes
 Also, includes 7.2 changes
 
 
-== [7.2m] (not released yet) ==
+== [7.2m] 2026-12-28 ==
 
 * Fix all broken URLs in comments
 * Fix missing 'memory' clobber in ordered asm primitives (hppa)
