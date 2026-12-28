@@ -79,7 +79,7 @@
 * Use builtin_expect in AO_stack_push_explicit_aux_release
 
 
-== [7.6.18] (not released yet) ==
+== [7.6.18] 2026-12-29 ==
 
 * Add missed contributors to AUTHORS file (Jan-Erik Rediger, Roman Zippel)
 * Fix HP PA-RISC SMP memory and test-and-set acquire ordering
