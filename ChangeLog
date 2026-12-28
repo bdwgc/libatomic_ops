@@ -79,6 +79,17 @@
 * Use builtin_expect in AO_stack_push_explicit_aux_release
 
 
+== [7.6.18] (not released yet) ==
+
+* Add missed contributors to AUTHORS file (Jan-Erik Rediger, Roman Zippel)
+* Fix HP PA-RISC SMP memory and test-and-set acquire ordering
+* Fix all broken URLs in comments
+* Fix missing 'memory' clobber in ordered asm primitives (aarch64/hppa)
+* Fix stack implementation if CAS is emulated
+* Update URLs after repo transfer to bdwgc organization
+* Update a reference in README after bdwgc repo transfer to organization
+
+
 == [7.6.16] 2023-12-15 ==
 
 * Eliminate 'atomic_thread_fence is unsupported with tsan' gcc-11 warning
