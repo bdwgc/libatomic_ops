@@ -324,7 +324,7 @@ Also, includes 7.4.8 changes
 Also, includes 7.4.6 changes
 
 
-== [7.4.22] (not released yet) ==
+== [7.4.22] 2026-12-28 ==
 
 * Add missed contributors to AUTHORS file (Jan-Erik Rediger, Roman Zippel)
 * Fix all broken URLs in comments
