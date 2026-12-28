@@ -1,5 +1,5 @@
 # Process this file with autoconf to produce a configure script.
-AC_INIT([libatomic_ops],[7.4.20],https://github.com/bdwgc/libatomic_ops/issues)
+AC_INIT([libatomic_ops],[7.4.22],https://github.com/bdwgc/libatomic_ops/issues)
 
 AC_PREREQ(2.61)
 AC_CANONICAL_TARGET([])
