@@ -327,6 +327,16 @@ Also, includes 7.4.8 changes
 Also, includes 7.4.6 changes
 
 
+== [7.4.22] (not released yet) ==
+
+* Add missed contributors to AUTHORS file (Jan-Erik Rediger, Roman Zippel)
+* Fix all broken URLs in comments
+* Fix missing 'memory' clobber in ordered asm primitives (aarch64/hppa)
+* Fix stack implementation if CAS is emulated
+* Update URLs after repo transfer to bdwgc organization
+* Update a reference in README after bdwgc repo transfer to organization
+
+
 == [7.4.20] 2023-12-15 ==
 
 * Eliminate 'comparing signed/unsigned values' lcc warning in add_chunk_as
@@ -570,6 +580,14 @@ Also, includes 7.2e changes
 * Turn off AO primitives inlining if AO_NO_INLINE defined
 * Use __builtin_expect in CAS failure loop condition checks (GCC only)
 Also, includes 7.2 changes
+
+
+== [7.2m] (not released yet) ==
+
+* Fix all broken URLs in comments
+* Fix missing 'memory' clobber in ordered asm primitives (hppa)
+* Fix stack implementation if CAS is emulated
+* Update URLs after repo transfer to bdwgc organization
 
 
 == [7.2l] 2023-12-15 ==
