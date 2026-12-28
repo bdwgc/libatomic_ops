@@ -35,4 +35,4 @@
 /* The version here should match that in configure.ac and README.       */
 #define AO_VERSION_MAJOR 7
 #define AO_VERSION_MINOR 8
-#define AO_VERSION_MICRO 4 /* 7.8.4 */
+#define AO_VERSION_MICRO 6 /* 7.8.6 */

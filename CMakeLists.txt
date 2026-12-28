@@ -22,14 +22,14 @@
 
 cmake_minimum_required(VERSION 3.10)
 
-set(PACKAGE_VERSION 7.8.4)
+set(PACKAGE_VERSION 7.8.6)
 # Version must match that in AC_INIT of configure.ac and that in README.
 # Version must conform to: [0-9]+[.][0-9]+[.][0-9]+
 
 # Info (current:revision:age) for the Libtool versioning system.
 # These values should match those in src/Makefile.am.
 set(LIBATOMIC_OPS_VER_INFO      3:0:2)
-set(LIBATOMIC_OPS_GPL_VER_INFO  3:1:2)
+set(LIBATOMIC_OPS_GPL_VER_INFO  3:2:2)
 
 project(libatomic_ops C)
 
