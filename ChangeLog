@@ -1,3 +1,32 @@
+2026-12-25  Ivan Maidanski <ivmai@mail.ru>
+
+	* src/atomic_ops.h [AO_USE_PTHREAD_DEFS || AO_REQUIRE_CAS
+	&& !AO_HAVE_compare_and_swap && !AO_HAVE_compare_and_swap_full
+	&& !AO_HAVE_compare_and_swap_acquire && AO_CAN_EMUL_CAS]
+	(AO_DOUBLE_CAS_IS_EMULATED): New macro.
+	* src/atomic_ops_stack.h [(AO_HAVE_compare_double_and_swap_double
+	|| AO_HAVE_compare_and_swap_double) && AO_DOUBLE_CAS_IS_EMULATED]
+	(AO_USE_ALMOST_LOCK_FREE): Define instead of AO_STACK_IS_LOCK_FREE,
+	regardless of AO_HAVE_compare_and_swap; add comment.
+
+2026-12-20  carlosqwqqwq <102978772+carlosqwqqwq@users.noreply.github.com>
+
+	* src/atomic_ops/sysdeps/gcc/hppa.h (AO_ldcw): Add "memory" clobber.
+
+2025-04-23  Ivan Maidanski <ivmai@mail.ru>
+
+	* README (Synopsis): Change "ivmai/libatomic_ops" to
+	"bdwgc/libatomic_ops" in GitHub URLs.
+
+2024-12-01  Ivan Maidanski <ivmai@mail.ru>
+
+	* src/atomic_ops/sysdeps/gcc/cris.h: Update broken links (in comment)
+	to point to existing web resources.
+	* src/atomic_ops/sysdeps/gcc/powerpc.h: Likewise.
+	* src/atomic_ops/sysdeps/gcc/s390.h: Likewise.
+	* src/atomic_ops/sysdeps/ibmc/powerpc.h: Remove broken links (mention
+	gcc/powerpc.h instead).
+
 [7.2l]
 
 2023-12-15  Ivan Maidanski <ivmai@mail.ru>
