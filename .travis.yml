@@ -665,6 +665,12 @@ after_success:
       coveralls report coverage.info -r ${COVERALLS_REPO_TOKEN};
     fi
 
+before_deploy:
+  - yes | gem update --system --force
+  - gem install bundler
+  - gem install uri
+  - gem install logger
+
 deploy:
   provider: releases
   edge: true
