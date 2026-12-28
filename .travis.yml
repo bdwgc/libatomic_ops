@@ -24,7 +24,8 @@ jobs:
       compiler: musl-gcc
       env:
         - WORKAROUND_ACLOCAL_MISSING=true
-    - env:
+    - dist: focal
+      env:
         - MAKEFILE_TARGET=distcheck
         - AO_REAL_VERSION=7.2m
         - AUTOMAKE_VER=1.14.1
@@ -61,6 +62,12 @@ script:
       mv libatomic_ops-*.tar libatomic_ops-$AO_REAL_VERSION.tar;
       gzip --best --verbose libatomic_ops-*.tar;
     fi
+
+before_deploy:
+  - yes | gem update --system --force
+  - gem install bundler
+  - gem install uri
+  - gem install logger
 
 deploy:
   provider: releases
