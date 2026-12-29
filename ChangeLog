@@ -1,4 +1,19 @@
 
+== [7.10.2] (not released yet) ==
+
+* Add comment of the need to reinitialize AO_pt_lock in child process
+* Fix HP PA-RISC SMP memory and test-and-set acquire ordering
+* Fix missing 'memory' clobber in ordered asm primitives (aarch64/hppa/riscv)
+* Fix missing AO_char/int/short_load_*() calls in test_atomic_include.h
+* Fix non-target-directive author warnings reported by cmake-4.5
+* Fix stack implementation if CAS is emulated
+* Reformat CMakeLists.txt with gersemi tool
+* Reformat README.md file with markdownlint tool
+* Update autotools for release tar (ac-2.73, am-1.20, lt-2.6.2, m4-1.4.21)
+* Use GCC atomic intrinsics for PA-RISC and sh
+* Workaround 'AO_double_fetch_compare_and_swap never used' cppcheck FP
+
+
 == [7.10.0] 2025-11-28 ==
 
 * Add comment that overflow of a counter in AO_stack_pop is impossible
