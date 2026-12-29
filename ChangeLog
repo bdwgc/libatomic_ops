@@ -43,7 +43,7 @@
 * Workaround 'memory leak in add_elements' cppcheck FP in test_stack
 
 
-== [7.8.6] (not released yet) ==
+== [7.8.6] 2026-12-29 ==
 
 * Fix HP PA-RISC SMP memory and test-and-set acquire ordering
 * Fix missing 'memory' clobber in ordered asm primitives (aarch64/hppa)
