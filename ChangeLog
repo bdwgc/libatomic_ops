@@ -1,5 +1,5 @@
 
-== [7.10.2] (not released yet) ==
+== [7.10.2] 2026-12-29 ==
 
 * Add comment of the need to reinitialize AO_pt_lock in child process
 * Fix HP PA-RISC SMP memory and test-and-set acquire ordering
