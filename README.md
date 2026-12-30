@@ -69,11 +69,23 @@ directory should work.  For a more customized build, see the output of
 `./configure --help`.  To build it from the development repository,
 `./autogen.sh` should be executed first.
 
-Alternatively, CMake could be use to build this package, e.g.
+Alternatively, CMake can be used to build this package, e.g.
 `cmake . && cmake --build .` in this directory should work.
+This builds static libraries by default; pass `-DAO_BUILD_SHARED_LIBS=ON`
+during configuration to build shared libraries instead.
+
+After installing a CMake build, consumers can use the exported targets:
+
+```cmake
+find_package(Atomic_ops CONFIG REQUIRED)
+target_link_libraries(my_target PRIVATE Atomic_ops::atomic_ops)
+```
+
+The `Atomic_ops::atomic_ops_gpl` target is also available if the GPL
+extension was built.
 
 Note that much of the content of this library is in the header files.
-However, two small libraries are built and installed:
+However, by default two small libraries are built and installed:
 
 * `libatomic_ops.a` is a support (core) library, which is not needed on some
   platforms. This is intended to be usable, under some mild restrictions,
